@@ -1,0 +1,286 @@
+body {
+    margin: 0;
+    background-color: #0d1117;
+    color: #00ff00;
+    font-family: monospace;
+    overflow-y: auto;
+    background: radial-gradient(circle, #0d1117, black);
+}
+
+
+
+#matrix-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    opacity: 0.18;
+    pointer-events: none;
+}
+
+header, section, footer, iframe, center, button {
+    position: relative;
+    z-index: 1;
+}
+
+
+
+
+
+.Anonymous {
+width: 60px;
+margin-right: 10px;
+}
+
+h1:hover {
+    animation: glitch 0.3s infinite;
+}
+
+/* keyframes significa a história do movimento, ou seja, indica começo, meio e fim*/
+
+@keyframes glitch {
+    0% { transform: translate(0); }
+    20% { transform: translate(-2px, 2px); }
+    40% { transform: translate(2px, -2px); }
+    60% { transform: translate(-1px, 1px); }
+    80% { transform: translate(1px, -1px); }
+    100% { transform: translate(0); }
+}
+
+
+.cyber {
+    width: 50px;   /* largura */
+    height: auto;  /* mantém proporção */
+}
+
+
+
+
+header {
+    background-color: #010409;
+    display: flex;
+    justify-content: space-between;
+    padding: 15px;
+}
+
+nav a {
+    color: green;
+    margin: 15px;
+    text-decoration: none;
+}
+
+nav a:hover {
+    color: #39FF14;
+}
+
+.banner h2 {
+    background: url('https://external-preview.redd.it/matrix-web-based-green-code-rain-v0-VjzrsKpITi0W0xya4CSm9KMkaboSwJRKemlY_Cr2bBY.jpg?width=1080&crop=smart&auto=webp&s=46c82a49d6f9001f20dd39e2a7c8e6883cc3b458');
+    text-align: center;
+    padding: 100px 20px;
+    font-size: 30px
+    
+}
+
+section {
+    padding: 40px;
+    text-align: center;
+}
+
+
+
+h1, h2 {
+    text-shadow: 0 0 5px #00ff00,
+                 0 0 10px #00ff00,
+                 0 0 20px #00ff00;
+}
+
+.equipes {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+
+
+
+.card {
+    padding: 20px;
+    width: 250px;
+    border-radius: 10px;
+    background: rgba(0,0,0,0.8);
+    color: #00ff00;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+
+.card:hover {
+    transform: scale(1.05); /* aumenta levemente */
+    background:black;
+    cursor: pointer;
+}
+
+/* Efeito hover específico por cor */
+.card.red:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 15px #ff0000, 0 0 30px #ff0000 inset;
+}
+
+.card.blue:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 15px #0000ff, 0 0 30px #0000ff inset;
+}
+
+.card.purple:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 15px #8000ff, 0 0 30px #8000ff inset;
+}
+
+
+
+
+#hackBtn {
+    background: black;
+    color: #00ff00;
+    border: 1px solid #00ff00;
+    padding: 15px 30px;
+    font-family: monospace;
+    cursor: pointer;
+    animation: pulse 1.5s infinite;
+}
+
+#hackBtn:hover {
+    background: #00ff00;
+    color: black;
+}
+
+
+@keyframes pulse {
+    0% { box-shadow: 0 0 5px #00ff00; }
+    50% { box-shadow: 0 0 20px #00ff00; }
+    100% { box-shadow: 0 0 5px #00ff00; }
+}
+
+
+section {
+    border-bottom: 1px solid rgba(0, 255, 0, 0.2);
+}
+
+
+
+.terminal-css {
+    background: black;
+    color: #00ff00;
+    font-family: monospace;
+    padding: 20px;
+    width: 80%;
+    max-width: 800px;
+    margin: 20px auto;
+    border: 1px solid #00ff00;
+}
+
+/* cada linha aparece com delay */
+.terminal-css p {
+    overflow: hidden;
+    white-space: nowrap;
+    border-right: 2px solid #00ff00;
+    width: 0;
+    opacity: 0;
+    animation: typing 2s steps(30, end) forwards, blink 0.7s infinite;
+}
+
+/* delays diferentes (simula sequência) */
+.terminal-css p:nth-child(1) { animation-delay: 0s; }
+.terminal-css p:nth-child(2) { animation-delay: 2s; }
+.terminal-css p:nth-child(3) { animation-delay: 4s; }
+.terminal-css p:nth-child(4) { animation-delay: 6s; }
+.terminal-css p:nth-child(5) { animation-delay: 8s; }
+.terminal-css p:nth-child(6) { animation-delay: 10s; }
+.terminal-css p:nth-child(7) { animation-delay: 12s; }
+.terminal-css p:nth-child(8) { animation-delay: 14s; }
+
+@keyframes typing {
+    from {
+        width: 0;
+        opacity: 1;
+    }
+    to {
+        width: 100%;
+        opacity: 1;
+    }
+}
+
+@keyframes blink {
+    50% { border-color: transparent; }
+}
+
+.login-screen {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: black;
+}
+
+.login-box {
+    border: 1px solid #00ff00;
+    padding: 40px;
+    text-align: center;
+    background: rgba(0,0,0,0.9);
+    box-shadow: 0 0 20px #00ff00;
+}
+
+.login-box h2 {
+    color: #00ff00;
+    margin-bottom: 20px;
+    text-shadow: 0 0 10px #00ff00;
+}
+
+.login-box input {
+    display: block;
+    width: 250px;
+    margin: 10px auto;
+    padding: 10px;
+    background: black;
+    border: 1px solid #00ff00;
+    color: #00ff00;
+    font-family: monospace;
+}
+
+.login-box button {
+    margin-top: 15px;
+    padding: 10px 20px;
+    background: black;
+    border: 1px solid #00ff00;
+    color: #00ff00;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.login-box button:hover {
+    background: #00ff00;
+    color: black;
+}
+
+.msg {
+    margin-top: 15px;
+    color: #00ff00;
+    font-size: 14px;
+    opacity: 0.7;
+}
+.login-box::after {
+    content: "⚠ SISTEMA MONITORADO";
+    display: block;
+    margin-top: 20px;
+    color: red;
+    animation: blink 1s infinite;
+}
+
+
+
+
+footer {
+    background-color: #010409;
+    padding: 10px;
+}

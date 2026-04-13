@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>Dúvidas — CyberShield</title>
+<link rel="stylesheet" href="style.css">
+
+
+
+    <style>
+        .faq {
+            max-width: 860px;
+            margin: 60px auto;
+            padding: 0 24px;
+        }
+
+        .faq > h2 {
+            font-family: monospace;
+            font-size: 2rem;
+            color: #00ff00;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            margin-bottom: 8px;
+            text-shadow: 0 0 5px #00ff00, 0 0 10px #00ff00, 0 0 20px #00ff00;
+        }
+
+        .faq > h2::before {
+            content: '> ';
+            color: #00ff00;
+            opacity: 0.7;
+        }
+
+        .faq > p.faq-sub {
+            font-family: monospace;
+            color: rgba(0,255,0,0.6);
+            font-size: 0.9rem;
+            margin-bottom: 28px;
+            letter-spacing: 1px;
+        }
+
+        .faq-search-wrap {
+            position: relative;
+            margin-bottom: 18px;
+        }
+
+        .faq-search-wrap::before {
+            content: '🔍';
+            position: absolute;
+            left: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 14px;
+            opacity: 0.5;
+        }
+
+        #faqSearch {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 12px 16px 12px 40px;
+            background: #010409;
+            border: 1px solid #00ff00;
+            border-radius: 0;
+            color: #00ff00;
+            font-family: monospace;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            outline: none;
+            transition: box-shadow 0.3s;
+        }
+
+        #faqSearch::placeholder {
+            color: rgba(0,255,0,0.4);
+        }
+
+        #faqSearch:focus {
+            box-shadow: 0 0 10px #00ff00, 0 0 20px rgba(0,255,0,0.2);
+        }
+
+        .faq-cats {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 24px;
+        }
+
+        .cat-btn {
+            font-family: monospace;
+            font-size: 11px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            padding: 6px 16px;
+            border: 1px solid rgba(0,255,0,0.4);
+            border-radius: 0;
+            background: transparent;
+            color: rgba(0,255,0,0.6);
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .cat-btn:hover {
+            border-color: #00ff00;
+            color: #00ff00;
+            box-shadow: 0 0 8px rgba(0,255,0,0.3);
+        }
+
+        .cat-btn.active {
+            background: rgba(0,255,0,0.1);
+            border-color: #00ff00;
+            color: #00ff00;
+            box-shadow: 0 0 10px rgba(0,255,0,0.3);
+        }
+
+        .faq-item {
+            border: 1px solid rgba(0,255,0,0.2);
+            border-left: 3px solid rgba(0,255,0,0.4);
+            border-radius: 0;
+            margin-bottom: 8px;
+            background: rgba(0,0,0,0.6);
+            overflow: hidden;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        .faq-item.hidden { display: none; }
+
+        .faq-item:hover {
+            border-left-color: #00ff00;
+            box-shadow: 0 0 15px rgba(0,255,0,0.1);
+        }
+
+        .faq-item.open {
+            border-left-color: #00ff00;
+            border-color: rgba(0,255,0,0.5);
+            box-shadow: 0 0 20px rgba(0,255,0,0.15);
+        }
+
+        .faq-q {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 20px;
+            cursor: pointer;
+            gap: 16px;
+            user-select: none;
+        }
+
+        .faq-q-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex: 1;
+        }
+
+        .faq-qlabel {
+            font-family: monospace;
+            font-size: 0.9rem;
+            color: rgba(0,255,0,0.8);
+            letter-spacing: 0.5px;
+            transition: color 0.2s;
+        }
+
+        .faq-item.open .faq-qlabel {
+            color: #00ff00;
+            text-shadow: 0 0 5px rgba(0,255,0,0.5);
+        }
+
+        .faq-badge {
+            font-family: monospace;
+            font-size: 10px;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            padding: 3px 10px;
+            border-radius: 0;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        .badge-red    { background: rgba(255,0,0,0.1);   color: #ff4444; border: 1px solid rgba(255,0,0,0.4); }
+        .badge-blue   { background: rgba(0,100,255,0.1); color: #4488ff; border: 1px solid rgba(0,100,255,0.4); }
+        .badge-purple { background: rgba(128,0,255,0.1); color: #bb66ff; border: 1px solid rgba(128,0,255,0.4); }
+        .badge-green  { background: rgba(0,255,0,0.1);   color: #00ff00; border: 1px solid rgba(0,255,0,0.4); }
+
+        .faq-icon {
+            font-family: monospace;
+            font-size: 20px;
+            color: rgba(0,255,0,0.4);
+            flex-shrink: 0;
+            transition: transform 0.25s, color 0.2s;
+            line-height: 1;
+        }
+
+        .faq-item.open .faq-icon {
+            transform: rotate(45deg);
+            color: #00ff00;
+            text-shadow: 0 0 8px #00ff00;
+        }
+
+        .faq-a {
+            display: none;
+            padding: 16px 20px 20px 20px;
+            font-family: monospace;
+            font-size: 0.85rem;
+            color: rgba(0,255,0,0.65);
+            line-height: 1.8;
+            border-top: 1px solid rgba(0,255,0,0.15);
+        }
+
+        .faq-item.open .faq-a {
+            display: block;
+            animation: fadeSlide 0.2s ease;
+        }
+
+        .faq-a strong {
+            color: #00ff00;
+            font-weight: normal;
+            text-shadow: 0 0 5px rgba(0,255,0,0.4);
+        }
+
+        @keyframes fadeSlide {
+            from { opacity: 0; transform: translateY(-6px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        .no-results {
+            text-align: center;
+            color: rgba(0,255,0,0.3);
+            font-family: monospace;
+            font-size: 0.85rem;
+            padding: 3rem 0;
+            letter-spacing: 2px;
+        }
+
+        .no-results::before {
+            content: '// ';
+            color: rgba(0,255,0,0.2);
+        }
+
+        .faq-ask-btn {
+            display: block;
+            width: 100%;
+            margin-top: 24px;
+            padding: 14px;
+            border: 1px dashed rgba(0,255,0,0.4);
+            border-radius: 0;
+            background: transparent;
+            color: rgba(0,255,0,0.5);
+            font-family: monospace;
+            font-size: 0.85rem;
+            letter-spacing: 2px;
+            cursor: pointer;
+            text-align: center;
+            text-decoration: none;
+            transition: all 0.3s;
+            box-sizing: border-box;
+        }
+
+        .faq-ask-btn:hover {
+            border-color: #00ff00;
+            color: #00ff00;
+            background: rgba(0,255,0,0.05);
+            box-shadow: 0 0 15px rgba(0,255,0,0.2);
+        }
+
+        .faq-divider {
+            border: none;
+            border-top: 1px solid rgba(0, 255, 0, 0.2);
+            margin: 0;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>
+        <img src="Anonymous.png" class="Anonymous">CyberShield
+    </h1>
+    <nav>
+        <a href="Home.html">Home</a>
+        <a href="nossa-historia.html">Nossa história</a>
+        <a href="servicos.html">Serviços</a>
+	<a href="faq.html">Dúvidas</a>
+
+    </nav>
+</header>
+
+<hr class="faq-divider">
+
+<section class="faq" id="faq-section">
+    <h2>Dúvidas frequentes</h2>
+    <p class="faq-sub">// Encontre respostas sobre nossos serviços, equipes e processos</p>
+
+    <div class="faq-search-wrap">
+        <input
+            type="text"
+            id="faqSearch"
+            placeholder="Pesquisar uma dúvida..."
+            oninput="filterFaq()"
+        />
+    </div>
+
+    <div class="faq-cats">
+        <button class="cat-btn active" data-cat="all"      onclick="selectCat(this)">Todos</button>
+        <button class="cat-btn"        data-cat="servicos" onclick="selectCat(this)">Serviços</button>
+        <button class="cat-btn"        data-cat="equipes"  onclick="selectCat(this)">Equipes</button>
+        <button class="cat-btn"        data-cat="contrato" onclick="selectCat(this)">Contrato</button>
+        <button class="cat-btn"        data-cat="tecnico"  onclick="selectCat(this)">Técnico</button>
+    </div>
+
+    <div id="faqList">
+
+        <div class="faq-item" data-cat="servicos">
+            <div class="faq-q" onclick="toggleFaq(this)">
+                <div class="faq-q-left">
+                    <span class="faq-qlabel">Quais serviços a CyberShield oferece?</span>
+                    <span class="faq-badge badge-blue">Serviços</span>
+                </div>
+                <span class="faq-icon">+</span>
+            </div>
+            <div class="faq-a">
+                Oferecemos testes de invasão (pentest), monitoramento contínuo de sistemas, resposta a incidentes, análise de vulnerabilidades e consultoria em segurança cibernética. Nossas equipes Red, Blue e Purple Team atuam de forma integrada para cobrir todas as camadas de proteção.
+            </div>
+        </div>
+
+        <div class="faq-item" data-cat="equipes">
+            <div class="faq-q" onclick="toggleFaq(this)">
+                <div class="faq-q-left">
+                    <span class="faq-qlabel">Qual a diferença entre Red Team, Blue Team e Purple Team?</span>
+                    <span class="faq-badge badge-purple">Equipes</span>
+                </div>
+                <span class="faq-icon">+</span>
+            </div>
+            <div class="faq-a">
+                <strong>Red Team</strong> simula ataques reais para identificar brechas de segurança — pensa como o invasor.
+                <strong>Blue Team</strong> monitora, detecta e responde a ameaças em tempo real — é a linha de defesa.
+                <strong>Purple Team</strong> une os dois: garante que as descobertas do Red sejam usadas para fortalecer continuamente as defesas do Blue Team.
+            </div>
+        </div>
+
+        <div class="faq-item" data-cat="servicos">
+            <div class="faq-q" onclick="toggleFaq(this)">
+                <div class="faq-q-left">
+                    <span class="faq-qlabel">Como funciona o processo de pentest?</span>
+                    <span class="faq-badge badge-red">Serviços</span>
+                </div>
+                <span class="faq-icon">+</span>
+            </div>
+            <div class="faq-a">
+                O processo segue 5 etapas: (1) levantamento de escopo e autorização formal, (2) reconhecimento e coleta de informações, (3) identificação e exploração de vulnerabilidades, (4) pós-exploração e análise de impacto, e (5) relatório detalhado com recomendações de correção. Tudo é realizado de forma controlada e documentada.
+            </div>
+        </div>
+
+        <div class="faq-item" data-cat="contrato">
+            <div class="faq-q" onclick="toggleFaq(this)">
+                <div class="faq-q-left">
+                    <span class="faq-qlabel">A CyberShield assina NDA (acordo de confidencialidade)?</span>
+                    <span class="faq-badge badge-green">Contrato</span>
+                </div>
+                <span class="faq-icon">+</span>
+            </div>
+            <div class="faq-a">
+                Sim, assinamos NDA com todos os clientes antes de qualquer trabalho. A confidencialidade das informações e dos sistemas analisados é tratada como prioridade absoluta em todos os nossos contratos.
+            </div>
+        </div>
+
+        <div class="faq-item" data-cat="tecnico">
+            <div class="faq-q" onclick="toggleFaq(this)">
+                <div class="faq-q-left">
+                    <span class="faq-qlabel">Vocês atuam em ambientes em nuvem (cloud)?</span>
+                    <span class="faq-badge badge-blue">Técnico</span>
+                </div>
+                <span class="faq-icon">+</span>
+            </div>
+            <div class="faq-a">
+                Sim. Temos experiência em ambientes AWS, Azure e Google Cloud. Realizamos avaliações de configuração, análise de permissões (IAM), testes de segurança em APIs e monitoramento de atividades suspeitas em infraestruturas cloud-native.
+            </div>
+        </div>
+
+        <div class="faq-item" data-cat="contrato">
+            <div class="faq-q" onclick="toggleFaq(this)">
+                <div class="faq-q-left">
+                    <span class="faq-qlabel">Como solicito um orçamento?</span>
+                    <span class="faq-badge badge-green">Contrato</span>
+                </div>
+                <span class="faq-icon">+</span>
+            </div>
+            <div class="faq-a">
+                Entre em contato pelo e-mail <strong>contato@cybershield.com</strong> ou pelo telefone <strong>(22) 99999-9999</strong>. Nossa equipe responde em até 24 horas úteis com uma proposta personalizada baseada no escopo do seu projeto.
+            </div>
+        </div>
+
+        <div class="faq-item" data-cat="tecnico">
+            <div class="faq-q" onclick="toggleFaq(this)">
+                <div class="faq-q-left">
+                    <span class="faq-qlabel">O que acontece se uma vulnerabilidade crítica for encontrada?</span>
+                    <span class="faq-badge badge-red">Técnico</span>
+                </div>
+                <span class="faq-icon">+</span>
+            </div>
+            <div class="faq-a">
+                Vulnerabilidades críticas são comunicadas ao cliente imediatamente, fora do ciclo normal de relatórios, para que ações corretivas possam ser tomadas com urgência. O cliente recebe um alerta direto com a descrição do risco e as mitigações recomendadas antes do relatório final.
+            </div>
+        </div>
+
+        <div class="faq-item" data-cat="servicos">
+            <div class="faq-q" onclick="toggleFaq(this)">
+                <div class="faq-q-left">
+                    <span class="faq-qlabel">Com que frequência devo realizar testes de segurança?</span>
+                    <span class="faq-badge badge-blue">Serviços</span>
+                </div>
+                <span class="faq-icon">+</span>
+            </div>
+            <div class="faq-a">
+                Recomendamos pentests completos ao menos uma vez por ano, ou sempre que houver mudanças significativas na infraestrutura (novos sistemas, grandes atualizações, mudanças de arquitetura). Para ambientes de alta criticidade, testes trimestrais e monitoramento contínuo são o padrão ideal.
+            </div>
+        </div>
+
+    </div>
+
+    <div class="no-results" id="noResults" style="display:none;">
+        nenhuma dúvida encontrada para essa busca.
+    </div>
+
+    <a class="faq-ask-btn" href="mailto:contato@cybershield.com">
+        ✉ não encontrou sua dúvida? entre em contato direto
+    </a>
+</section>
+
+<script>
+    function toggleFaq(el) {
+        const item = el.closest('.faq-item');
+        const isOpen = item.classList.contains('open');
+        document.querySelectorAll('.faq-item.open').forEach(i => i.classList.remove('open'));
+        if (!isOpen) item.classList.add('open');
+    }
+
+    function selectCat(btn) {
+        document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        filterFaq();
+    }
+
+    function filterFaq() {
+        const cat = document.querySelector('.cat-btn.active').dataset.cat;
+        const q   = document.getElementById('faqSearch').value.toLowerCase();
+        let visible = 0;
+
+        document.querySelectorAll('.faq-item').forEach(item => {
+            const matchCat  = cat === 'all' || item.dataset.cat === cat;
+            const text      = item.querySelector('.faq-qlabel').textContent.toLowerCase()
+                            + ' '
+                            + item.querySelector('.faq-a').textContent.toLowerCase();
+            const matchQ    = !q || text.includes(q);
+
+            if (matchCat && matchQ) {
+                item.classList.remove('hidden');
+                visible++;
+            } else {
+                item.classList.add('hidden');
+                item.classList.remove('open');
+            }
+        });
+
+        document.getElementById('noResults').style.display = visible === 0 ? 'block' : 'none';
+    }
+</script>
+
+<center>
+    <footer>
+        <p>© 2026 CyberShield Security</p>
+    </footer>
+</center>
+
+</body>
+</html>

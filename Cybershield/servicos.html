@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Serviços – CyberShield Security</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+
+        /* ── HERO ── */
+        .hero-servicos {
+            position: relative;
+            text-align: center;
+            padding: 100px 20px 60px;
+            overflow: hidden;
+        }
+        .hero-servicos::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background:
+                repeating-linear-gradient(0deg, transparent, transparent 39px, rgba(0,255,0,0.04) 40px),
+                repeating-linear-gradient(90deg, transparent, transparent 39px, rgba(0,255,0,0.04) 40px);
+            pointer-events: none;
+        }
+        .hero-servicos h1 {
+            font-size: 3rem;
+            letter-spacing: 6px;
+            margin-bottom: 10px;
+            animation: fadeDown 1s ease forwards;
+        }
+        .hero-servicos p.subtitulo {
+            color: rgba(0,255,0,0.6);
+            font-size: 1rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            animation: fadeDown 1.3s ease forwards;
+        }
+        .divisor {
+            width: 80px;
+            height: 2px;
+            background: #00ff00;
+            margin: 20px auto;
+            box-shadow: 0 0 10px #00ff00;
+        }
+
+        /* ── SERVIÇOS CARDS ── */
+        .servicos-section {
+            padding: 60px 40px;
+            border-bottom: 1px solid rgba(0,255,0,0.2);
+        }
+        .servicos-section h2 {
+            text-align: center;
+            letter-spacing: 4px;
+            font-size: 1.3rem;
+            margin-bottom: 50px;
+        }
+        .servicos-grid {
+            display: flex;
+            justify-content: center;
+            gap: 28px;
+            flex-wrap: wrap;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+        .servico-card {
+            background: rgba(0,0,0,0.75);
+            border: 1px solid rgba(0,255,0,0.25);
+            border-radius: 10px;
+            padding: 36px 28px;
+            width: 290px;
+            text-align: left;
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+            opacity: 0;
+            animation: fadeUp 0.7s ease forwards;
+        }
+        .servico-card:nth-child(1) { animation-delay: 0.1s; }
+        .servico-card:nth-child(2) { animation-delay: 0.3s; }
+        .servico-card:nth-child(3) { animation-delay: 0.5s; }
+
+        .servico-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 3px;
+            background: linear-gradient(to right, transparent, #00ff00, transparent);
+        }
+        .servico-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 0 25px rgba(0,255,0,0.3);
+        }
+        .servico-icone {
+            font-size: 2.2rem;
+            margin-bottom: 16px;
+        }
+        .servico-tag {
+            font-size: 0.65rem;
+            letter-spacing: 3px;
+            color: rgba(0,255,0,0.4);
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+        .servico-card h3 {
+            font-size: 1rem;
+            color: #00ff00;
+            letter-spacing: 2px;
+            margin-bottom: 14px;
+            text-shadow: 0 0 6px #00ff00;
+        }
+        .servico-card p {
+            font-size: 0.88rem;
+            color: rgba(0,255,0,0.7);
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+        .servico-lista {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        .servico-lista li {
+            font-size: 0.82rem;
+            color: rgba(0,255,0,0.65);
+            padding: 5px 0;
+            border-bottom: 1px solid rgba(0,255,0,0.08);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .servico-lista li::before {
+            content: '▸';
+            color: #00ff00;
+        }
+
+        /* ── PLANOS ── */
+        .planos-section {
+            padding: 70px 40px;
+            border-bottom: 1px solid rgba(0,255,0,0.2);
+        }
+        .planos-section h2 {
+            text-align: center;
+            letter-spacing: 4px;
+            font-size: 1.3rem;
+            margin-bottom: 12px;
+        }
+        .planos-section .sub {
+            text-align: center;
+            color: rgba(0,255,0,0.5);
+            font-size: 0.85rem;
+            letter-spacing: 2px;
+            margin-bottom: 50px;
+        }
+        .planos-grid {
+            display: flex;
+            justify-content: center;
+            gap: 24px;
+            flex-wrap: wrap;
+            max-width: 1050px;
+            margin: 0 auto;
+            align-items: flex-start;
+        }
+        .plano-card {
+            background: rgba(0,0,0,0.8);
+            border: 1px solid rgba(0,255,0,0.2);
+            border-radius: 12px;
+            padding: 36px 28px;
+            width: 280px;
+            text-align: center;
+            position: relative;
+            transition: transform 0.3s, box-shadow 0.3s;
+            opacity: 0;
+            animation: fadeUp 0.7s ease forwards;
+        }
+        .plano-card:nth-child(1) { animation-delay: 0.15s; }
+        .plano-card:nth-child(2) { animation-delay: 0.3s; }
+        .plano-card:nth-child(3) { animation-delay: 0.45s; }
+
+        .plano-card:hover {
+            transform: translateY(-6px);
+        }
+
+        /* Destaque Enterprise */
+        .plano-card.destaque {
+            border-color: #00ff00;
+            box-shadow: 0 0 30px rgba(0,255,0,0.2), 0 0 60px rgba(0,255,0,0.07);
+            transform: scale(1.04);
+        }
+        .plano-card.destaque:hover {
+            transform: scale(1.04) translateY(-6px);
+        }
+        .badge-popular {
+            position: absolute;
+            top: -14px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #00ff00;
+            color: black;
+            font-size: 0.65rem;
+            font-weight: bold;
+            letter-spacing: 2px;
+            padding: 4px 14px;
+            border-radius: 20px;
+            white-space: nowrap;
+        }
+
+        .plano-nome {
+            font-size: 0.7rem;
+            letter-spacing: 4px;
+            color: rgba(0,255,0,0.5);
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+        .plano-preco {
+            font-size: 2.6rem;
+            color: #00ff00;
+            text-shadow: 0 0 10px #00ff00;
+            line-height: 1;
+        }
+        .plano-preco span {
+            font-size: 1rem;
+            color: rgba(0,255,0,0.5);
+        }
+        .plano-periodo {
+            font-size: 0.75rem;
+            color: rgba(0,255,0,0.4);
+            letter-spacing: 2px;
+            margin-bottom: 28px;
+            margin-top: 4px;
+        }
+        .plano-divider {
+            width: 100%;
+            height: 1px;
+            background: rgba(0,255,0,0.15);
+            margin-bottom: 24px;
+        }
+        .plano-itens {
+            list-style: none;
+            padding: 0;
+            margin: 0 0 28px 0;
+            text-align: left;
+        }
+        .plano-itens li {
+            font-size: 0.83rem;
+            color: rgba(0,255,0,0.7);
+            padding: 7px 0;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            border-bottom: 1px solid rgba(0,255,0,0.06);
+        }
+        .plano-itens li .check { color: #00ff00; font-size: 0.9rem; }
+        .plano-itens li .cross { color: rgba(255,0,0,0.5); font-size: 0.9rem; }
+        .plano-itens li.off { color: rgba(0,255,0,0.3); }
+
+        .btn-plano {
+            display: block;
+            width: 100%;
+            padding: 12px;
+            background: transparent;
+            border: 1px solid #00ff00;
+            color: #00ff00;
+            font-family: monospace;
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+            cursor: pointer;
+            transition: background 0.3s, color 0.3s, box-shadow 0.3s;
+            border-radius: 4px;
+        }
+        .btn-plano:hover, .plano-card.destaque .btn-plano {
+            background: #00ff00;
+            color: black;
+            box-shadow: 0 0 15px rgba(0,255,0,0.4);
+        }
+        .plano-card.destaque .btn-plano:hover {
+            box-shadow: 0 0 25px rgba(0,255,0,0.6);
+        }
+
+        /* ── FAQ / AVISO ── */
+        .aviso {
+            text-align: center;
+            padding: 40px;
+            color: rgba(0,255,0,0.45);
+            font-size: 0.82rem;
+            letter-spacing: 1px;
+            line-height: 2;
+            border-bottom: 1px solid rgba(0,255,0,0.2);
+        }
+        .aviso strong {
+            color: rgba(0,255,0,0.7);
+        }
+
+        /* ── CTA ── */
+        .cta-section {
+            text-align: center;
+            padding: 70px 40px;
+        }
+        .cta-section h2 {
+            font-size: 1.5rem;
+            letter-spacing: 4px;
+            margin-bottom: 14px;
+        }
+        .cta-section p {
+            color: rgba(0,255,0,0.6);
+            font-size: 0.9rem;
+            margin-bottom: 32px;
+        }
+        .btn-cta {
+            display: inline-block;
+            padding: 15px 40px;
+            border: 1px solid #00ff00;
+            color: #00ff00;
+            font-family: monospace;
+            font-size: 0.9rem;
+            letter-spacing: 3px;
+            cursor: pointer;
+            background: transparent;
+            transition: background 0.3s, color 0.3s;
+            animation: pulse 1.5s infinite;
+            text-decoration: none;
+        }
+        .btn-cta:hover {
+            background: #00ff00;
+            color: black;
+        }
+
+        /* ── ANIMAÇÕES ── */
+        @keyframes fadeDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+    <h1>
+        <img src="Anonymous.png" class="Anonymous">CyberShield
+    </h1>
+    <nav>
+	<a href="Home.html">Home</a>
+        <a href="nossa-historia.html">Nossa história</a>
+        <a href="servicos.html">Serviços</a>
+	<a href="faq.html">Dúvidas</a>
+
+
+
+    </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero-servicos">
+    <p class="subtitulo">// o que fazemos</p>
+    <h1>Serviços</h1>
+    <div class="divisor"></div>
+    <p style="color:rgba(0,255,0,0.6); max-width:580px; margin:0 auto; font-size:0.95rem; line-height:1.8;">
+        Soluções especializadas em segurança ofensiva e defensiva para proteger seus ativos digitais.
+    </p>
+</section>
+
+<!-- SERVIÇOS -->
+<section class="servicos-section">
+    <h2>// NOSSOS SERVIÇOS</h2>
+    <div class="servicos-grid">
+
+        <div class="servico-card">
+            <div class="servico-icone">💀</div>
+            <p class="servico-tag">Segurança Ofensiva</p>
+            <h3>Pentest / Teste de Invasão</h3>
+            <p>Simulamos ataques reais contra sua infraestrutura para encontrar brechas antes que criminosos as explorem.</p>
+            <ul class="servico-lista">
+                <li>Pentest Web & API</li>
+                <li>Pentest de Rede Interna</li>
+                <li>Engenharia Social</li>
+                <li>Relatório executivo detalhado</li>
+                <li>Recomendações de correção</li>
+            </ul>
+        </div>
+
+        <div class="servico-card">
+            <div class="servico-icone">🧠</div>
+            <p class="servico-tag">Estratégia</p>
+            <h3>Consultoria em Segurança</h3>
+            <p>Avaliamos o nível de maturidade da sua empresa e criamos um plano estratégico completo de proteção digital.</p>
+            <ul class="servico-lista">
+                <li>Diagnóstico de maturidade</li>
+                <li>Análise de riscos (ISO 27001)</li>
+                <li>Políticas de segurança</li>
+                <li>Adequação à LGPD</li>
+                <li>Roadmap de segurança</li>
+            </ul>
+        </div>
+
+        <div class="servico-card">
+            <div class="servico-icone">🚨</div>
+            <p class="servico-tag">Defesa Ativa</p>
+            <h3>Resposta a Incidentes</h3>
+            <p>Quando um ataque acontece, cada segundo conta. Nossa equipe age com rapidez para conter, analisar e recuperar o controle.</p>
+            <ul class="servico-lista">
+                <li>Contenção imediata do ataque</li>
+                <li>Análise forense digital</li>
+                <li>Recuperação de sistemas</li>
+                <li>Relatório pós-incidente</li>
+                <li>Suporte 24h na crise</li>
+            </ul>
+        </div>
+
+    </div>
+</section>
+
+<!-- PLANOS -->
+<section class="planos-section">
+    <h2>// PLANOS & VALORES</h2>
+    <p class="sub">Escolha o nível de proteção ideal para o seu negócio</p>
+
+    <div class="planos-grid">
+
+        <!-- BASIC -->
+        <div class="plano-card">
+            <p class="plano-nome">Basic</p>
+            <div class="plano-preco"><span>R$</span> 1.990</div>
+            <p class="plano-periodo">/ mês</p>
+            <div class="plano-divider"></div>
+            <ul class="plano-itens">
+                <li><span class="check">✔</span> 1 Pentest por trimestre</li>
+                <li><span class="check">✔</span> Consultoria inicial</li>
+                <li><span class="check">✔</span> Relatório executivo</li>
+                <li><span class="check">✔</span> Suporte via e-mail</li>
+                <li class="off"><span class="cross">✘</span> Resposta a Incidentes</li>
+                <li class="off"><span class="cross">✘</span> Análise forense</li>
+                <li class="off"><span class="cross">✘</span> Suporte 24/7</li>
+            </ul>
+            <button class="btn-plano" onclick="alert('Entraremos em contato em breve!')">CONTRATAR</button>
+        </div>
+
+        <!-- PRO -->
+        <div class="plano-card destaque">
+            <span class="badge-popular">⚡ MAIS ESCOLHIDO</span>
+            <p class="plano-nome">Pro</p>
+            <div class="plano-preco"><span>R$</span> 4.990</div>
+            <p class="plano-periodo">/ mês</p>
+            <div class="plano-divider"></div>
+            <ul class="plano-itens">
+                <li><span class="check">✔</span> Pentest mensal completo</li>
+                <li><span class="check">✔</span> Consultoria estratégica</li>
+                <li><span class="check">✔</span> Relatório técnico + executivo</li>
+                <li><span class="check">✔</span> Resposta a Incidentes</li>
+                <li><span class="check">✔</span> Adequação à LGPD</li>
+                <li><span class="check">✔</span> Suporte via chat prioritário</li>
+                <li class="off"><span class="cross">✘</span> Suporte 24/7</li>
+            </ul>
+            <button class="btn-plano" onclick="alert('Entraremos em contato em breve!')">CONTRATAR</button>
+        </div>
+
+        <!-- ENTERPRISE -->
+        <div class="plano-card">
+            <p class="plano-nome">Enterprise</p>
+            <div class="plano-preco" style="font-size:1.6rem; padding-top:10px;">Sob consulta</div>
+            <p class="plano-periodo">personalizado</p>
+            <div class="plano-divider"></div>
+            <ul class="plano-itens">
+                <li><span class="check">✔</span> Pentest ilimitado</li>
+                <li><span class="check">✔</span> Consultoria dedicada</li>
+                <li><span class="check">✔</span> Red Team completo</li>
+                <li><span class="check">✔</span> Resposta a Incidentes 24/7</li>
+                <li><span class="check">✔</span> Análise forense digital</li>
+                <li><span class="check">✔</span> Gerente de conta exclusivo</li>
+                <li><span class="check">✔</span> SLA garantido em contrato</li>
+            </ul>
+            <button class="btn-plano" onclick="alert('Nossa equipe entrará em contato para montar uma proposta personalizada.')">FALAR COM ESPECIALISTA</button>
+        </div>
+
+    </div>
+</section>
+
+<!-- AVISO -->
+<div class="aviso">
+    <strong>⚠ IMPORTANTE:</strong> Todos os serviços são realizados mediante contrato e autorização formal.<br>
+    A CyberShield Security opera dentro dos limites legais. Testes sem autorização são crime conforme a <strong>Lei 12.737/2012</strong>.<br>
+    Preços podem variar conforme escopo e tamanho da infraestrutura analisada.
+</div>
+
+<!-- CTA -->
+<section class="cta-section">
+    <h2>Pronto para proteger seu sistema?</h2>
+    <p>Fale com nossa equipe e receba uma avaliação inicial gratuita.</p>
+    <a href="#" class="btn-cta">INICIAR CONTATO</a>
+</section>
+
+<center>
+<footer>
+    <p>© 2026 CyberShield Security</p>
+</footer>
+</center>
+
+</body>
+</html>

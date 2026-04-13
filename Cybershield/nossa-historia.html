@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nossa História – CyberShield Security</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+
+        /* ──seção do topo── */
+        .hero-historia {
+            position: relative;
+            text-align: center;
+            padding: 100px 20px 60px;
+            overflow: hidden;
+        }
+        .hero-historia::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background:
+                repeating-linear-gradient(0deg, transparent, transparent 39px, rgba(0,255,0,0.04) 40px),
+                repeating-linear-gradient(90deg, transparent, transparent 39px, rgba(0,255,0,0.04) 40px);
+            pointer-events: none;
+        }
+        .hero-historia h1 {
+            font-size: 3rem;
+            letter-spacing: 6px;
+            margin-bottom: 10px;
+            animation: fadeDown 1s ease forwards;
+        }
+        .hero-historia p.subtitulo {
+            color: rgba(0,255,0,0.6);
+            font-size: 1rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            animation: fadeDown 1.3s ease forwards;
+        }
+        .divisor {
+            width: 80px;
+            height: 2px;
+            background: #00ff00;
+            margin: 20px auto;
+            box-shadow: 0 0 10px #00ff00;
+        }
+
+        /* ── cards MISSÃO / VISÃO / VALORES ── */
+        .mvv {
+            display: flex;
+            justify-content: center;
+            gap: 24px;
+            flex-wrap: wrap;
+            padding: 40px;
+            border-bottom: 1px solid rgba(0,255,0,0.2);
+        }
+        .mvv-card {
+            background: rgba(0,0,0,0.7);
+            border: 1px solid rgba(0,255,0,0.3);
+            border-radius: 8px;
+            padding: 28px 24px;
+            width: 260px;
+            text-align: left;
+            position: relative;
+            transition: box-shadow 0.3s, transform 0.3s;
+        }
+        .mvv-card:hover {
+            box-shadow: 0 0 20px rgba(0,255,0,0.4);
+            transform: translateY(-4px);
+        }
+        .mvv-card .icone {
+            font-size: 2rem;
+            margin-bottom: 12px;
+        }
+        .mvv-card h3 {
+            font-size: 0.75rem;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: rgba(0,255,0,0.5);
+            margin-bottom: 10px;
+            text-shadow: none;
+        }
+        .mvv-card p {
+            color: rgba(0,255,0,0.85);
+            font-size: 0.9rem;
+            line-height: 1.7;
+        }
+        .tag-corner {
+            position: absolute;
+            top: 10px;
+            right: 14px;
+            font-size: 0.65rem;
+            color: rgba(0,255,0,0.3);
+            letter-spacing: 2px;
+        }
+
+        /* ── TIMELINE ── */
+        .timeline-section {
+            padding: 60px 20px;
+            max-width: 900px;
+            margin: 0 auto;
+            border-bottom: 1px solid rgba(0,255,0,0.2);
+        }
+        .timeline-section h2 {
+            text-align: center;
+            letter-spacing: 4px;
+            font-size: 1.4rem;
+            margin-bottom: 50px;
+        }
+        .timeline {
+            position: relative;
+            padding-left: 40px;
+        }
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 14px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(to bottom, #00ff00, rgba(0,255,0,0.1));
+            box-shadow: 0 0 8px #00ff00;
+        }
+        .tl-item {
+            position: relative;
+            margin-bottom: 40px;
+            opacity: 0;
+            transform: translateX(-20px);
+            animation: slideIn 0.6s ease forwards;
+        }
+        .tl-item:nth-child(1) { animation-delay: 0.2s; }
+        .tl-item:nth-child(2) { animation-delay: 0.4s; }
+        .tl-item:nth-child(3) { animation-delay: 0.6s; }
+        .tl-item:nth-child(4) { animation-delay: 0.8s; }
+        .tl-item:nth-child(5) { animation-delay: 1.0s; }
+
+        .tl-dot {
+            position: absolute;
+            left: -33px;
+            top: 4px;
+            width: 14px;
+            height: 14px;
+            background: #00ff00;
+            border-radius: 50%;
+            box-shadow: 0 0 10px #00ff00, 0 0 20px #00ff00;
+        }
+        .tl-ano {
+            font-size: 0.7rem;
+            letter-spacing: 3px;
+            color: rgba(0,255,0,0.5);
+            text-transform: uppercase;
+            margin-bottom: 4px;
+        }
+        .tl-titulo {
+            font-size: 1rem;
+            color: #00ff00;
+            margin-bottom: 6px;
+            text-shadow: 0 0 6px #00ff00;
+            letter-spacing: 2px;
+        }
+        .tl-desc {
+            font-size: 0.88rem;
+            color: rgba(0,255,0,0.7);
+            line-height: 1.7;
+        }
+
+        /* ── ESTATÍSTICAS ── */
+        .stats {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            flex-wrap: wrap;
+            padding: 50px 40px;
+            border-bottom: 1px solid rgba(0,255,0,0.2);
+        }
+        .stat-item {
+            text-align: center;
+        }
+        .stat-num {
+            font-size: 2.8rem;
+            font-weight: bold;
+            color: #00ff00;
+            text-shadow: 0 0 10px #00ff00, 0 0 20px #00ff00;
+            display: block;
+        }
+        .stat-label {
+            font-size: 0.7rem;
+            letter-spacing: 3px;
+            color: rgba(0,255,0,0.5);
+            text-transform: uppercase;
+        }
+
+        /* ── MANIFESTO ── */
+        .manifesto {
+            max-width: 700px;
+            margin: 0 auto;
+            padding: 60px 40px;
+            text-align: center;
+            border-bottom: 1px solid rgba(0,255,0,0.2);
+        }
+        .manifesto h2 {
+            font-size: 1.2rem;
+            letter-spacing: 4px;
+            margin-bottom: 30px;
+        }
+        .manifesto blockquote {
+            border-left: 3px solid #00ff00;
+            margin: 0;
+            padding: 20px 30px;
+            background: rgba(0,255,0,0.04);
+            font-size: 1rem;
+            color: rgba(0,255,0,0.85);
+            line-height: 1.9;
+            text-align: left;
+            font-style: italic;
+        }
+
+        /* ── ANIMAÇÕES ── */
+        @keyframes fadeDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes slideIn {
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        /* ── NAV ATIVO ── */
+        nav a.ativo {
+            color: #39FF14;
+            border-bottom: 1px solid #39FF14;
+        }
+    </style>
+</head>
+<body>
+
+<!-- HEADER (igual ao site principal) -->
+<header>
+    <h1>
+        <img src="Anonymous.png" class="Anonymous">CyberShield
+    </h1>
+    <nav>
+	<a href="Home.html">Home</a>
+        <a href="nossa-historia.html">Nossa história</a>
+        <a href="servicos.html">Serviços</a>
+	<a href="faq.html">Dúvidas</a>
+
+
+    </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero-historia">
+    <p class="subtitulo">// desde 2018</p>
+    <h1>Nossa História</h1>
+    <div class="divisor"></div>
+    <p style="color:rgba(0,255,0,0.6); max-width:600px; margin:0 auto; font-size:0.95rem; line-height:1.8;">
+        De um pequeno laboratório de pesquisa a uma das referências em segurança cibernética do país.
+    </p>
+</section>
+
+<!-- MISSÃO / VISÃO / VALORES -->
+<section class="mvv">
+
+    <div class="mvv-card">
+        <div class="icone">🎯</div>
+        <span class="tag-corner">01</span>
+        <h3>Missão</h3>
+        <p>Proteger organizações contra ameaças digitais com inteligência estratégica, tecnologia de ponta e resposta ágil.</p>
+    </div>
+
+    <div class="mvv-card">
+        <div class="icone">🔭</div>
+        <span class="tag-corner">02</span>
+        <h3>Visão</h3>
+        <p>Ser a empresa mais confiável em defesa cibernética da América Latina até 2030, antecipando ameaças antes que aconteçam.</p>
+    </div>
+
+    <div class="mvv-card">
+        <div class="icone">⚙️</div>
+        <span class="tag-corner">03</span>
+        <h3>Valores</h3>
+        <p>Ética, precisão, transparência e inovação contínua. Nunca comprometemos a integridade dos dados de nossos clientes.</p>
+    </div>
+
+</section>
+
+<!-- LINHA DO TEMPO -->
+<section class="timeline-section">
+    <h2>// LINHA DO TEMPO</h2>
+
+    <div class="timeline">
+
+        <div class="tl-item">
+            <div class="tl-dot"></div>
+            <p class="tl-ano">2018</p>
+            <p class="tl-titulo">Fundação</p>
+            <p class="tl-desc">A CyberShield nasce em um laboratório universitário por quatro pesquisadores apaixonados por segurança ofensiva. O objetivo era simples: entender o inimigo antes que ele atacasse.</p>
+        </div>
+
+        <div class="tl-item">
+            <div class="tl-dot"></div>
+            <p class="tl-ano">2019</p>
+            <p class="tl-titulo">Primeiro cliente corporativo</p>
+            <p class="tl-desc">Realizamos nosso primeiro pentest em uma fintech, identificando 14 vulnerabilidades críticas antes de qualquer incidente. A reputação começou a crescer.</p>
+        </div>
+
+        <div class="tl-item">
+            <div class="tl-dot"></div>
+            <p class="tl-ano">2021</p>
+            <p class="tl-titulo">Expansão das equipes</p>
+            <p class="tl-desc">Estruturamos formalmente o Red Team, Blue Team e Purple Team, criando um ecossistema de defesa integrado e referenciado no setor.</p>
+        </div>
+
+        <div class="tl-item">
+            <div class="tl-dot"></div>
+            <p class="tl-ano">2023</p>
+            <p class="tl-titulo">Centro de Operações de Segurança</p>
+            <p class="tl-desc">Inauguramos nosso SOC (Security Operations Center) com monitoramento 24/7, respondendo a incidentes em tempo real para clientes em todo o Brasil.</p>
+        </div>
+
+        <div class="tl-item">
+            <div class="tl-dot"></div>
+            <p class="tl-ano">2026</p>
+            <p class="tl-titulo">Hoje</p>
+            <p class="tl-desc">Com mais de 200 clientes ativos e dezenas de especialistas certificados, seguimos na linha de frente da guerra invisível que acontece todos os dias no mundo digital.</p>
+        </div>
+
+    </div>
+</section>
+
+<!-- ESTATÍSTICAS -->
+<section class="stats">
+    <div class="stat-item">
+        <span class="stat-num" data-target="200">0</span>
+        <span class="stat-label">Clientes Protegidos</span>
+    </div>
+    <div class="stat-item">
+        <span class="stat-num" data-target="1500">0</span>
+        <span class="stat-label">Ameaças Neutralizadas</span>
+    </div>
+    <div class="stat-item">
+        <span class="stat-num" data-target="8">0</span>
+        <span class="stat-label">Anos de Operação</span>
+    </div>
+    <div class="stat-item">
+        <span class="stat-num" data-target="99">0</span>
+        <span class="stat-label">% Uptime do SOC</span>
+    </div>
+</section>
+
+<!-- MANIFESTO -->
+<section class="manifesto">
+    <h2>// NOSSO MANIFESTO</h2>
+    <blockquote>
+        "Em um mundo onde cada linha de código pode ser uma arma, nós escolhemos ser o escudo.
+        Não acreditamos em segurança perfeita — acreditamos em sistemas mais inteligentes que os atacantes.
+        Cada vulnerabilidade encontrada por nós é uma catástrofe evitada para alguém.
+        Essa é a nossa guerra. E nós não recuamos."
+        <br><br>
+        <span style="color:rgba(0,255,0,0.4); font-size:0.8rem; letter-spacing:2px;">— EQUIPE CYBERSHIELD, 2018</span>
+    </blockquote>
+</section>
+
+<center>
+<footer>
+    <p>© 2026 CyberShield Security</p>
+</footer>
+</center>
+
+<!-- Contador animado nas estatísticas -->
+<script>
+    const counters = document.querySelectorAll('.stat-num');
+
+    const animateCounter = (el) => {
+        const target = +el.dataset.target;
+        const duration = 1800;
+        const step = target / (duration / 16);
+        let current = 0;
+
+        const timer = setInterval(() => {
+            current += step;
+            if (current >= target) {
+                el.textContent = target + (target === 99 ? '%' : '+');
+                clearInterval(timer);
+            } else {
+                el.textContent = Math.floor(current);
+            }
+        }, 16);
+    };
+
+    // Dispara quando a section entra na tela
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                counters.forEach(animateCounter);
+                observer.disconnect();
+            }
+        });
+    }, { threshold: 0.3 });
+
+    observer.observe(document.querySelector('.stats'));
+</script>
+
+</body>
+</html>
